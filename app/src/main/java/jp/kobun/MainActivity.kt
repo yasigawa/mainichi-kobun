@@ -2,18 +2,17 @@ package jp.kobun
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
@@ -22,15 +21,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT).let { enableEdgeToEdge(it, it) }
         volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         setContent {
-            val dark = isSystemInDarkTheme()
-            MaterialTheme(
-                if (dark) darkColorScheme(primary = Color(0xFFFFB0CB), onPrimary = Color(0xFF54102F))
-                else lightColorScheme(primary = Color(0xFF8A3B5E))
-            ) {
-                Surface(Modifier.fillMaxSize()) {
+            // 見た目は明るい画面だけで作っているので、スマホの暗い画面の設定には合わせない
+            MaterialTheme(AppColors) {
+                Surface(Modifier.fillMaxSize().background(Backdrop), color = Color.Transparent, contentColor = AppColors.onBackground) {
                     Box(Modifier.safeDrawingPadding()) {
                         BackHandler(model.screen != Screen.HOME && model.screen != Screen.QUIZ) { model.home() }
                         when (model.screen) {

@@ -3,3 +3,9 @@
 build/
 local.properties
 .idea/
+# 絵の元データ（大きいので載せない。縮めたものが app/src/main/assets/pic にある）
+絵/*.png
+絵/*.jpg
+絵/*.jpeg
+絵/*.webp
+絵/*.zip
