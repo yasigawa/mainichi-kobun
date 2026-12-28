@@ -184,7 +184,7 @@ internal val bigText @Composable get() = LocalDensity.current.fontScale > 1.1f
                 .drawBehind { decorate(tone) }.border(2.dp, tone.border, shape).padding(horizontal = 12.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Art(pic, 88.dp)
+            Art(pic, 104.dp)
             OutlinedTitle(title, tone)
             Text(sub, color = tone.fg, fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
